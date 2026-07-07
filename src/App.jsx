@@ -1,107 +1,146 @@
 import React from 'react';
 
 function App() {
-  const colors = {
-    bg: '#121212',
-    cardBg: '#1e1e1e',
-    textMain: '#ffffff',
-    textMuted: '#b0b0b0',
-    accent: '#d4af37',
-    border: '#333333',
-  };
+  const accentColor = '#d4af37';
 
   const styleTag = `
-    @keyframes slideIn { from { opacity: 0; transform: translateX(-50px); } to { opacity: 1; transform: translateX(0); } }
-    .animate-about { animation: slideIn 1s ease-out forwards; }
-    .hover-link:hover { color: #d4af37 !important; letter-spacing: 3px !important; }
-    .card-hover:hover { transform: translateY(-15px) !important; box-shadow: 0 20px 40px rgba(0,0,0,0.5) !important; }
+    .custom-hover-link {
+      color: #ffffff !important;
+      transition: all 0.4s ease-in-out !important;
+      letter-spacing: 1px;
+    }
+    .custom-hover-link:hover {
+      color: ${accentColor} !important;
+      letter-spacing: 3px !important;
+      text-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+    }
+    .card-hover {
+      transition: all 0.4s ease-in-out !important;
+    }
+    .card-hover:hover {
+      transform: translateY(-12px) !important;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7), 0 0 15px rgba(212, 175, 55, 0.2) !important;
+      border: 1px solid rgba(212, 175, 55, 0.3) !important;
+    }
+    .form-control::placeholder {
+      color: #8c8c8c !important;
+      opacity: 1;
+    }
   `;
 
-  // Padding aur margin ko proper kiya hai taake koi line ya section chup na ho
-  const sectionStyle = { padding: '80px 10%', maxWidth: '1200px', margin: 'auto', borderBottom: `1px solid ${colors.border}`, boxSizing: 'border-box' };
-
   return (
-    <div style={{ fontFamily: "'Poppins', sans-serif", backgroundColor: colors.bg, color: colors.textMuted, lineHeight: '1.8', minHeight: '100vh' }}>
+    <div style={{ backgroundColor: '#121212', color: '#b0b0b0', minHeight: '100vh', fontFamily: "'Poppins', sans-serif" }}>
       <style>{styleTag}</style>
-
-      {/* Dark Navbar */}
-      <nav style={{ display: 'flex', justifyContent: 'space-between', padding: '25px 10%', alignItems: 'center', position: 'sticky', top: 0, backgroundColor: colors.bg, zIndex: 1000, boxShadow: '0 2px 10px rgba(0,0,0,0.5)' }}>
-        <h2 style={{ fontSize: '1.8rem', letterSpacing: '3px', color: colors.textMain, margin: 0 }}>
-          BR <span style={{ fontWeight: '300', color: colors.accent }}>ARCHITECTS</span>
-        </h2>
-        <div style={{ display: 'flex', gap: '35px', fontWeight: '500', fontSize: '0.95rem' }}>
-          {['Projects', 'About', 'Contact'].map(item => (
-            <a key={item} href={`#${item.toLowerCase()}`} className="hover-link" style={{ textDecoration: 'none', color: colors.textMain, transition: '0.4s' }}>
-              {item.toUpperCase()}
-            </a>
-          ))}
+      
+      {/* Navbar */}
+      <nav className="navbar navbar-expand-lg sticky-top navbar-dark bg-dark shadow-sm px-4 px-lg-5 py-3">
+        <div className="container-fluid">
+          <a className="navbar-brand fs-3 fw-bold" href="#" style={{ letterSpacing: '3px' }}>
+            BR <span className="fw-light" style={{ color: accentColor }}>ARCHITECTS</span>
+          </a>
+          <button 
+            className="navbar-toggler border-0 shadow-none" 
+            type="button" 
+            data-bs-toggle="collapse" 
+            data-bs-target="#navbarNavDropdown" 
+            aria-controls="navbarNavDropdown" 
+            aria-expanded="false" 
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+          <div className="collapse navbar-collapse justify-content-end" id="navbarNavDropdown">
+            <ul className="navbar-nav gap-lg-4 fs-6 fw-medium text-center text-lg-start mt-3 mt-lg-0">
+              {['Projects', 'About', 'Contact'].map(item => (
+                <li className="nav-item my-2 my-lg-0" key={item}>
+                  <a className="nav-link custom-hover-link text-uppercase" href={`#${item.toLowerCase()}`}>
+                    {item}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <header style={{ height: '85vh', background: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000')`, backgroundSize: 'cover', backgroundPosition: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', textAlign: 'center', padding: '0 20px' }}>
-        <h1 style={{ color: colors.textMain, fontSize: '4.5rem', letterSpacing: '10px', textTransform: 'uppercase', fontWeight: '800', margin: '0 0 20px 0' }}>VISIONARY <span style={{ color: colors.accent }}>SPACES</span></h1>
-        <p style={{ fontSize: '1.5rem', color: colors.textMain, maxWidth: '700px', fontWeight: '300', letterSpacing: '1px' }}>Redefining modern architecture with innovation and timeless elegance.</p>
+      <header className="d-flex flex-column align-items-center justify-content-center text-center px-3" 
+              style={{ height: '85vh', background: `linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2000') center/cover no-repeat` }}>
+        <h1 className="text-white display-3 display-md-1 fw-bold text-uppercase mb-3" style={{ letterSpacing: '8px' }}>
+          VISIONARY <span style={{ color: accentColor }}>SPACES</span>
+        </h1>
+        <p className="text-white fs-5 fw-light mx-auto" style={{ maxWidth: '700px', letterSpacing: '1px' }}>
+          Redefining modern architecture with innovation and timeless elegance.
+        </p>
       </header>
 
       {/* Projects Grid */}
-      <section id="projects" style={sectionStyle}>
-        <h2 style={{ fontSize: '2.5rem', color: colors.textMain, marginBottom: '50px', borderLeft: `5px solid ${colors.accent}`, paddingLeft: '20px', textTransform: 'uppercase', letterSpacing: '2px' }}>Featured Works</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '40px' }}>
+      <section id="projects" className="py-5 px-4 px-lg-5 border-bottom border-secondary border-opacity-25" style={{ maxWidth: '1200px', margin: 'auto' }}>
+        <h2 className="text-white fs-2 text-uppercase mb-5 border-start border-4 ps-3" style={{ borderColor: accentColor, letterSpacing: '2px' }}>
+          Featured Works
+        </h2>
+        <div className="row g-4">
           {[
             { title: "Ethereal Villa", img: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" },
             { title: "Skyline Tower", img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" },
             { title: "Modern Museum", img: "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=800&q=80" },
-            { title: "Urban Loft", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80" }
+            { title: "Urban Loft", img: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800" }
           ].map((project) => (
-            <div key={project.title} className="card-hover" style={{ backgroundColor: colors.cardBg, borderRadius: '8px', overflow: 'hidden', boxShadow: '0 10px 30px rgba(0,0,0,0.3)', transition: '0.4s' }}>
-              <img src={project.img} alt={project.title} style={{ width: '100%', height: '280px', objectFit: 'cover', display: 'block' }} onError={(e) => { e.target.src = 'https://via.placeholder.com/800x280?text=Image+Unavailable'; }} />
-              <div style={{ padding: '25px' }}>
-                <h4 style={{ margin: '0 0 10px 0', fontSize: '1.4rem', color: colors.textMain }}>{project.title}</h4>
-                <p style={{ margin: 0, fontSize: '0.95rem' }}>Contemporary design focusing on light and geometry.</p>
+            <div className="col-12 col-md-6 col-lg-6" key={project.title}>
+              <div className="card card-hover bg-dark text-light border-0 shadow-lg h-100 overflow-hidden">
+                <img src={project.img} alt={project.title} className="card-img-top object-fit-cover" style={{ height: '260px' }} />
+                <div className="card-body p-4">
+                  <h4 className="card-title text-white fs-4 mb-2">{project.title}</h4>
+                  <p className="card-text text-secondary mb-0">Contemporary design focusing on light and geometry.</p>
+                </div>
               </div>
             </div>
           ))}
         </div>
       </section>
 
-      {/* About Section - Fix for full text visibility */}
-      <section id="about" className="animate-about" style={sectionStyle}>
-        <h2 style={{ fontSize: '2.5rem', color: colors.textMain, marginBottom: '30px', borderLeft: `5px solid ${colors.accent}`, paddingLeft: '20px', textTransform: 'uppercase', letterSpacing: '2px' }}>About Us</h2>
-        <p style={{ fontSize: '1.1rem', color: colors.textMuted, maxWidth: '900px', wordBreak: 'break-word' }}>
+      {/* About Section */}
+      <section id="about" className="py-5 px-4 px-lg-5 border-bottom border-secondary border-opacity-25" style={{ maxWidth: '1200px', margin: 'auto' }}>
+        <h2 className="text-white fs-2 text-uppercase mb-4 border-start border-4 ps-3" style={{ borderColor: accentColor, letterSpacing: '2px' }}>
+          About Us
+        </h2>
+        <p className="fs-5 text-secondary" style={{ maxWidth: '900px', lineHeight: '1.8' }}>
           We are a team of visionary architects dedicated to blending functionality with aesthetic brilliance. With over 15 years of experience in modern design, we transform spaces into timeless masterpieces that inspire and elevate the human experience.
         </p>
       </section>
 
-      {/* Dark Contact Section */}
-      <section id="contact" style={sectionStyle}>
-        <h2 style={{ fontSize: '2.5rem', color: colors.textMain, marginBottom: '30px', textTransform: 'uppercase', letterSpacing: '2px' }}>Initialize Project</h2>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '60px', alignItems: 'start' }}>
-          <div>
-            <p style={{ fontSize: '1.1rem', color: colors.textMain, marginBottom: '20px' }}>Ready to create something exceptional?</p>
-            <p>Discuss your vision with our lead architects. Fill the form or email us directly. We ensure a premium consulting experience.</p>
-            <p style={{ marginTop: '30px', color: colors.textMain }}>
-              <strong>Email:</strong> <a href="mailto:khandevlabs@gmail.com" style={{ color: colors.accent, textDecoration: 'none' }}>khandevlabs@gmail.com</a>
-            </p>
-            
+      {/* Contact Section */}
+      <section id="contact" className="py-5 px-4 px-lg-5 border-bottom border-secondary border-opacity-25" style={{ maxWidth: '1200px', margin: 'auto' }}>
+        <div className="row g-5 align-items-start">
+          <div className="col-12 col-lg-5">
+            <h2 className="text-white fs-2 text-uppercase mb-4 border-start border-4 ps-3" style={{ borderColor: accentColor, letterSpacing: '2px' }}>
+              Initialize Project
+            </h2>
+            <p className="text-white fs-5 mb-3">Ready to create something exceptional?</p>
+            <p className="mb-4">Discuss your vision with our lead architects. Fill the form or email us directly. We ensure a premium consulting experience.</p>
+            <p className="text-white mb-2"><strong>Email:</strong> <a href="mailto:khandevlabs@gmail.com" style={{ color: accentColor, textDecoration: 'none' }}>khandevlabs@gmail.com</a></p>
+           
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-            <input type="text" placeholder="Name" style={{ padding: '18px', backgroundColor: colors.cardBg, border: `1px solid ${colors.border}`, color: colors.textMain, fontSize: '1rem', width: '100%', boxSizing: 'border-box' }} />
-            <input type="email" placeholder="Email" style={{ padding: '18px', backgroundColor: colors.cardBg, border: `1px solid ${colors.border}`, color: colors.textMain, fontSize: '1rem', width: '100%', boxSizing: 'border-box' }} />
-            <textarea placeholder="Project Brief & Requirements" rows="5" style={{ padding: '18px', backgroundColor: colors.cardBg, border: `1px solid ${colors.border}`, color: colors.textMain, fontSize: '1rem', fontFamily: 'inherit', width: '100%', boxSizing: 'border-box' }}></textarea>
-            <button style={{ padding: '20px 40px', backgroundColor: colors.accent, color: '#000', border: 'none', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem', letterSpacing: '2px', transition: '0.3s', alignSelf: 'start' }}
-                    onMouseOver={(e) => { e.target.style.backgroundColor = '#fff'; e.target.style.color = '#000'; }}
-                    onMouseOut={(e) => { e.target.style.backgroundColor = colors.accent; e.target.style.color = '#000'; }}>
-              SEND INQUIRY
-            </button>
+          <div className="col-12 col-lg-7">
+            <h2 className="text-white fs-2 text-uppercase mb-4 ps-lg-3" style={{ letterSpacing: '2px' }}>
+              Contact Us
+            </h2>
+            <div className="d-flex flex-column gap-3 ps-lg-3">
+              <input type="text" placeholder="Name" className="form-control bg-dark text-white border-secondary py-3 px-4 shadow-none fs-5" />
+              <input type="email" placeholder="Email" className="form-control bg-dark text-white border-secondary py-3 px-4 shadow-none fs-5" />
+              <textarea placeholder="Project Brief & Requirements" rows="5" className="form-control bg-dark text-white border-secondary py-3 px-4 shadow-none fs-5"></textarea>
+              <button className="btn fw-bold px-5 py-3 mt-3 text-uppercase text-dark align-self-start" style={{ backgroundColor: accentColor, letterSpacing: '2px' }}>
+                SEND INQUIRY
+              </button>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer style={{ padding: '50px 10%', backgroundColor: '#0a0a0a', color: colors.textMuted, textAlign: 'center', fontSize: '0.9rem' }}>
-        <p style={{ marginBottom: '15px', letterSpacing: '2px', color: colors.textMain }}>BR ARCHITECTS</p>
-        <p>&copy; 2026 BR Architects. All rights reserved. Curated for High-End Design.</p>
+      <footer className="py-4 text-center text-secondary bg-black fs-6">
+        <p className="text-white mb-1 tracking-wide" style={{ letterSpacing: '2px' }}>BR ARCHITECTS</p>
+        <p className="mb-0 small">&copy; 2026 BR Architects. All rights reserved. Curated for High-End Design.</p>
       </footer>
     </div>
   );
